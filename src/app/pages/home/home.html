@@ -1,0 +1,60 @@
+<div class="home-container">
+  <div class="home-header">
+    <div>
+      <i class="fa-regular fa-face-smile"></i>
+      <h2>Bonjour, {{ nom }} !!</h2>
+      <p>Que veut-tu manger pour aujourd'hui ?</p>
+    </div>
+    <div>
+      <div class="black-circle"></div>
+      <div class="orange-circle"></div>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    <input type="search" />
+    <i class="fa-solid fa-list search-icon2"></i>
+  </div>
+  <div class="categories">
+    <span class="category" *ngFor="let cat of categories">
+      {{ cat }}
+    </span>
+  </div>
+  <div class="section-title">
+    <p>liste des plats disponibles <i class="fa-solid fa-chevron-down"></i></p>
+    <p>Voir plus <i class="fa-solid fa-chevron-right"></i></p>
+  </div>
+
+  <div class="card-plate">
+    <div class="card-element" *ngFor="let plat of plats">
+      <img [src]="plat.image" />
+      <h4>{{ plat.nom }}</h4>
+      <p>{{ plat.Prix }} F</p>
+
+      <i class="fa-solid fa-plus card-plus"></i>
+      <i class="fa-regular fa-heart card-heart active"></i>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <p>Suppléments <i class="fa-solid fa-chevron-down"></i></p>
+    <p>Voir plus<i class="fa-solid fa-chevron-right"></i></p>
+  </div>
+
+  <div class="card-plate">
+    <div class="card-element" *ngFor="let sup of supplements">
+      <img [src]="sup.image" />
+      <h4>{{ sup.nom }}</h4>
+      <p>{{ sup.prix }} F</p>
+      <i class="fa-solid fa-plus card-plus"></i>
+      <i class="fa-regular fa-heart card-heart active"></i>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <p>Nos suggestions<i class="fa-solid fa-chevron-down"></i></p>
+    <p>Voir plus<i class="fa-solid fa-chevron-right"></i></p>
+  </div>
+</div>
+<app-bottom-nav></app-bottom-nav>

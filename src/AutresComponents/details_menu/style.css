@@ -1,0 +1,166 @@
+body{
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ff8d28, #ffffff);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial;
+}
+
+
+.high_bar{
+    margin-top: 5%;
+    margin-left: 20px;
+    margin-right: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size:xx-large;
+}
+
+.icone{
+    width: 10%;
+    height: 10%;
+}
+
+.ajout{
+    display: flex;
+    flex-direction: row;
+    margin-right: 15px;
+}
+
+.ajout p{
+    margin-left: 10px;
+    margin-right: 10px;
+}
+.icone2{
+    margin-top: 10px;
+    gap: 5px;
+    width: 50%;
+    height: 30%;
+
+}
+
+.icone2 p{
+    margin-top: -10px;
+    pad: 2px;
+}
+
+.note{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.note p{
+    margin-left: 10px;
+    margin-right: 10px;
+
+}
+
+
+.energy{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.energy p{
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.time{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.time p{
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+
+
+.menu{
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    margin-bottom: 5px;
+
+    border-top-left-radius:50px ;
+    border-top-right-radius: 50px;
+    height:max-content;
+    
+    
+
+
+}
+
+.nom-prix-ajout{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.nom{
+    font-size:x-large;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+    padding-left: 4%;
+}
+
+.spec{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: larger;
+}
+
+.propos{
+    padding-left: 4%;
+    font-size: larger;
+}
+.prix{
+    color: #ff8d28;
+    font: lighter;
+    font-size:x-large;
+}
+
+.img{
+    width: 70%;
+    height: 70%;
+    margin-left: 15%;
+    margin-top: 10%;
+    border-radius: 100%;
+}
+
+.plus{
+    color: #ff8d28;
+}
+
+button{
+    width: 50%;
+    height: 50px;
+    font-size: larger;
+    background-color: #ff8d28;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    margin-left: 25%;
+    margin-bottom: 5%;
+}
+
+.propos p{
+    font:lighter;
+}
+
+.propos h4{
+    font: bold;
+}

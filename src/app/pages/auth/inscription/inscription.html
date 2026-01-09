@@ -1,0 +1,83 @@
+<form (ngSubmit)="inscrire()">
+  <div class="img">
+    <img src="assets/auth-images/Logo.jpeg" class="logo" alt="Logo" />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-user"></i>
+    <input
+      type="text"
+      placeholder="Nom d'utilisateur"
+      [(ngModel)]="username"
+      name="username"
+      required
+    />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-at"></i>
+    <input
+      type="email"
+      placeholder="votre.email@gmail.com"
+      [(ngModel)]="email"
+      name="email"
+      required
+    />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-phone"></i>
+    <input
+      type="tel"
+      placeholder="Téléphone"
+      [(ngModel)]="telephone"
+      name="telephone"
+      required
+    />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-key"></i>
+    <input
+      type="password"
+      placeholder="Mot de passe"
+      [(ngModel)]="password"
+      name="password"
+      required
+    />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-key"></i>
+    <input
+      type="password"
+      placeholder="Confirmez le mot de passe"
+      [(ngModel)]="confirmPassword"
+      name="confirmPassword"
+      required
+    />
+  </div>
+
+  <div *ngIf="messageErreur" class="error-message">
+    {{ messageErreur }}
+  </div>
+
+  <div *ngIf="messageSucces" class="success-message">
+    {{ messageSucces }}
+  </div>
+
+  <button type="submit" class="btn" [disabled]="isLoading">
+    {{ isLoading ? 'Création...' : "S'inscrire" }}
+  </button>
+
+  <div class="separator">OU</div>
+
+  <button type="button" class="google-btn" [disabled]="isLoading">
+    Continuer avec Google
+  </button>
+
+  <p class="inscription">
+    Déjà un compte ?
+    <a routerLink="/auth/connexion">Connexion</a>
+  </p>
+</form>

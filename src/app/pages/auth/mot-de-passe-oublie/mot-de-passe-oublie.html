@@ -1,0 +1,33 @@
+<form (ngSubmit)="envoyerLien()">
+  <div class="img">
+    <img src="assets/auth-images/Logo.jpeg" class="logo" alt="Logo" />
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-at"></i>
+    <input
+      type="email"
+      placeholder="Entrez votre email"
+      [(ngModel)]="email"
+      name="email"
+      required
+    />
+  </div>
+
+  <div *ngIf="messageErreur" class="error-message">
+    {{ messageErreur }}
+  </div>
+
+  <div *ngIf="messageSucces" class="success-message">
+    {{ messageSucces }}
+  </div>
+
+  <button type="submit" class="btn" [disabled]="isLoading">
+    {{ isLoading ? 'Envoi...' : 'Envoyer le lien' }}
+  </button>
+
+  <p class="inscription">
+    Retour à la
+    <a routerLink="/auth/connexion">connexion</a>
+  </p>
+</form>

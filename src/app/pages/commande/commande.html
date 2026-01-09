@@ -1,0 +1,77 @@
+<div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+        <span>Livraison</span>
+        <span class="link" (click)="goToAdresse()">Ajoutez votre adresse de livraison ></span>
+    </div>
+
+    <!-- COMMANDE -->
+    <div class="card">
+        <div class="item">
+            <div class="left">
+                <div>
+                    <strong>Pizza</strong>
+                    <p>Quantité commandé : 01</p>
+                </div>
+            </div>
+            <span class="price">6500 fcfa</span>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <div>
+                    <strong>Riz</strong>
+                    <p>Quantité commandé : 02</p>
+                </div>
+            </div>
+            <span class="price">11000 fcfa</span>
+        </div>
+    </div>
+
+    <!-- TOTAUX -->
+    <div class="card">
+        <div class="row">
+            <span>Total (3)</span>
+            <span>{{ total | number }} FCFA</span>
+        </div>
+        <div class="row">
+            <span>Prix de la livraison</span>
+            <span>{{ livraison | number }} FCFA</span>
+        </div>
+        <div class="row bold">
+            <span>Total</span>
+            <span>{{ totalFinal | number }} FCFA</span>
+        </div>
+    </div>
+
+    <!-- PAIEMENT -->
+    <div class="card">
+        <h4>Paiement</h4>
+        <label><input type="radio" name="payement" checked> Orange Money</label><br>
+        <label><input type="radio" name="payement"> Moov Money</label><br>
+        <label><input type="radio" name="payement"> Paiement à la livraison</label>
+    </div>
+
+    <!-- PROMO -->
+    <div class="card">
+        <h4>Code promo</h4>
+        <input type="text" id="promo" placeholder="Entrer le code">
+        <button class="small-btn">Appliquer</button>
+        <p id="promoMsg"></p>
+    </div>
+
+    <!-- ADRESSE -->
+    <div class="card" id="adresse">
+        <h4>Adresse de livraison</h4>
+        <input type="text" placeholder="Nom complet">
+        <input type="text" id="adresseText" placeholder="Quartier / Adresse">
+        <input type="tel" placeholder="Téléphone">
+        <input type="text" placeholder="Instruction spécial">
+        <button class="location">📍 Utiliser ma position</button>
+    </div>
+
+    <!-- BOUTON FINAL -->
+    <button class="confirm" (click)="confirmCommande()">Confirmer la commande</button>
+
+</div>

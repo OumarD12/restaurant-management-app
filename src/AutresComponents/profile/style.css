@@ -1,0 +1,299 @@
+:root{
+	--orange:#ff8d28;
+	--muted:#000000;
+	--bg:#ffffff;
+	--card:#ffffff;
+	--radius:12px;
+	font-size:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	color:#000000;
+}
+.container{
+	max-width:880px;
+	margin:18px auto;
+	padding:18px;
+}
+.profile-header{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	margin-bottom:12px;
+}
+
+.plus{
+    width: 20px;
+    height: 20px;
+    
+}
+.meta2{
+    display: flex;
+    flex-direction: row;
+    gap: 1%;
+}
+.btn.small.orange{
+    margin-left: 40%;
+}
+
+.email{
+    padding-left: 13%;
+    font: bolder;
+    font-size: larger;
+}
+
+.profile-left{
+    display:flex;
+    gap:12px;
+    align-items:center
+}
+
+
+.avatar{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:#fff;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    
+}
+
+.profile-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    position:relative
+}
+
+.profile-info .email{
+    font-weight:600;
+    margin:0
+}
+/* place the small Profile button centered and slightly lower */
+.profile-info .btn.small{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:calc(50% + 8px);
+    padding:6px 10px
+}
+
+
+.btn{
+    border:0;
+    padding:8px 12px;
+    border-radius:8px;
+    background:#eee;
+    color:#222;
+    cursor:pointer
+}
+
+
+.btn.small{
+    padding:6px 10px;
+    font-size:14px
+}
+
+.btn.orange{
+    background:var(--orange);
+    color:#fff
+}
+
+.menu-btn{
+    background:transparent;
+    border:0;
+    font-size:20px;
+    cursor:pointer
+}
+
+.form-card{
+	background:#fff;
+	padding:18px;
+	margin-bottom:18px;
+}
+
+.form-card label{
+    display:block;
+    color:var(--muted);
+    font-weight:600;
+    margin-top:8px
+}
+
+
+
+.field{
+    padding:8px 0 12px 0;
+    font-size:15px
+}
+
+.history-actions{
+    text-align:center;
+    margin-top:12px
+}
+
+
+.meta{
+    margin-top: 15px;
+}
+
+.field{
+    margin-top: -12px;
+}
+
+
+/* new rows with icon */
+.info-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:1px;
+}
+
+.info-row .icon{
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#111;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:18px
+}
+
+.info-row .meta{
+    flex:1
+}
+.info-row label{
+    margin:0 0 4px 0
+}
+
+.orders-card{
+	background:var(--card);
+    border-radius:12px;
+    padding:14px;
+    box-shadow:0 8px 24px rgba(47,40,58,0.06);
+}
+
+.order-items{
+    display:flex;
+    gap:14px;
+    padding:6px 6px 16px 6px;
+    align-items:center
+}
+
+.order-item{
+    background:#fff;
+    border-radius:12px;
+    padding:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.02)
+}
+
+.thumb{
+    width:72px;
+    height:72px;
+    border-radius:10px
+    ;display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    border: #ff8d28 solid 2px;
+}
+
+.thumb svg{
+    width:64px;
+    height:64px
+}
+
+.orange-border{
+    box-shadow:0 0 0 4px rgba(255,138,43,0.08);
+    border-radius:12px
+}
+
+.qty{
+    font-weight:700;
+    font-size:20px;
+    color:#333
+}
+
+.trash{
+    background:transparent;
+    border:0;
+    font-size:18px;
+    color:#b23;
+    cursor:pointer
+}
+
+.order-item.removed{
+    opacity:0;
+    transform:translateY(-6px);
+    transition:all .22s ease
+}
+
+.chart-wrap{
+    border-bottom: 0.2px solid black;
+}
+
+.chart{
+    width:100%;
+    height:160px;
+    display:block
+}
+
+.chart .line{
+    stroke:#1f7fe6
+}
+
+.chart .area{
+    opacity:0.95
+}
+
+.chart .grid{
+    opacity:1
+}
+
+.chart .xlabels{
+    font-family:inherit; 
+    color: #000000;
+}
+
+
+/* subtle entrance animation for line */
+.chart .line{
+    stroke-dasharray:1200;
+    stroke-dashoffset:1200;
+    transition:stroke-dashoffset 1.6s ease-out 0.12s
+}
+
+.chart.animate .line{
+    stroke-dashoffset:0
+}
+
+.chart .points circle{
+    transform-origin:center;
+    transform:scale(0);
+    transition:transform .3s ease-out .8s
+}
+
+.chart.animate .points circle{
+    transform:scale(1)
+}
+
+/* collapsed state when hiding history */
+.orders-card.collapsed .order-items,.orders-card.collapsed .chart-wrap{
+    display:none
+}
+
+@media (max-width:640px){
+	.container{padding:14px}
+	.order-items{flex-direction:row;flex-wrap:wrap}
+}

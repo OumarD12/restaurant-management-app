@@ -1,0 +1,49 @@
+<div class="panier-container">
+  <div class="panier-header">
+    <i class="fa-regular fa-circle-left return-icon"></i>
+    <h3>MON PANIER</h3>
+    <i class="fa-solid fa-bars bars-icon"></i>
+  </div>
+
+  <div class="yosha">
+
+    <div class="panier-list">
+
+      <div class="panier-card" *ngFor="let item of cart">
+        <img [src]="item.image" />
+
+        <div class="card-info">
+          <span class="category">{{ item.category }}</span>
+          <h4>{{ item.name }}</h4>
+
+          <div class="time">
+            <i class="fa-regular fa-clock"></i>
+            <span>{{item.time}} min</span>
+          </div>
+
+          <button class="button">Ajouter à la commande</button>
+        </div>
+
+        <div class="card-right">
+          <div class="quantity">
+            <i class="fa-solid fa-minus" (click)="decrease(item)"></i>
+            <span>{{ item.qty }}</span>
+            <i class="fa-solid fa-plus" (click)="increase(item)"></i>
+          </div>
+
+          <span class="price">{{ item.price * item.qty }} F</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panier-footer">
+      <div class="footer-box">
+        <span>Total : {{ total }} F</span>
+        <button class="validate-btn">Terminer</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<app-bottom-nav></app-bottom-nav>

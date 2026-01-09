@@ -1,0 +1,67 @@
+
+<form (ngSubmit)="seConnecter()">
+    <div class="img">
+        <img src="assets/auth-images/Logo.jpeg" class="logo" alt="Logo">
+    </div>
+
+    <!-- 
+      [(ngModel)] lie cet input à la variable "identifiant" dans le TypeScript
+      Quand l'utilisateur tape, la variable se met à jour automatiquement YOSHAAAA
+    -->
+    <div class="input-box">
+        <i class="fa-solid fa-user"></i>
+        <input 
+            type="text" 
+            placeholder="Entrez votre identifiant" 
+            [(ngModel)]="identifiant"
+            name="identifiant"
+            required>
+    </div>
+
+    <!-- Même chose pour le mot de passe YOSHAAAA -->
+    <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input 
+            type="password" 
+            placeholder="Entrez votre mot de passe" 
+            [(ngModel)]="motDePasse"
+            name="motDePasse"
+            required>
+    </div>
+
+      <!-- 
+      *ngIf affiche ce message seulement si messageErreur n'est pas vide
+      {{ messageErreur }} affiche la valeur de la variable messageErreur
+    -->
+    <div *ngIf="messageErreur" class="error-message">
+        {{ messageErreur }}
+    </div>
+
+    <a routerLink="/auth/mot-de-passe-oublie" class="forgot">Mot de passe oublié ?</a>
+
+    <!-- 
+      [disabled] désactive le bouton si isLoading est true
+      (click) appelle la méthode seConnecter() quand on clique
+    -->
+    <button 
+        type="submit" 
+        class="btn" 
+        [disabled]="isLoading">
+        {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+    <div class="separator">OU</div>
+
+    <!-- Bouton Google -->
+    <button 
+        type="button" 
+        class="google-btn"
+        (click)="connexionGoogle()">
+        Continuer avec Google
+    </button>
+
+    <p class="inscription">
+        Vous êtes nouveau ?
+        <a routerLink="/auth/inscription">Inscrivez-vous</a>
+    </p>
+</form>

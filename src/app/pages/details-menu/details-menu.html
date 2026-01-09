@@ -1,0 +1,87 @@
+<div class="principal">
+  <div class="high_bar">
+    <img
+      src="assets/arrow_circle_left_28dp_00000_FILL0_wght400_GRAD0_opsz24.png"
+      alt="left"
+      class="icone"
+      routerLink="/"
+    />
+    <p>Menu détails</p>
+    <img
+      src="assets/favorite_28dp_00000_FILL0_wght400_GRAD0_opsz24.png"
+      alt="favorite"
+      class="icone"
+    />
+  </div>
+  <div class="menu">
+    <img src="assets/IMG-20251225-WA0068.jpg" alt="image d'illustration" class="img" />
+    <div class="info">
+      <div class="nom-prix-ajout">
+        <div class="nom-prix">
+          <p class="nom">{{ this.plat.nom }}</p>
+          <p class="prix">{{ this.plat.prixUnitaire }} F</p>
+        </div>
+
+        <div class="ajout">
+          <img
+            src="assets/do_not_disturb_on_28dp_FF8D28_FILL0_wght400_GRAD0_opsz24.png"
+            alt="minus"
+            class="icone2"
+            (click)="decrement()"
+          />
+          <p>{{ quantite }}</p>
+          <img
+            src="assets/add_circle_28dp_FF8D28_FILL0_wght400_GRAD0_opsz24.png"
+            alt="plus"
+            class="icone2"
+            (click)="increment()"
+          />
+        </div>
+      </div>
+      <div class="spec">
+        <div class="note">
+          <img
+            src="assets/star_28dp_FF8D28_FILL0_wght400_GRAD0_opsz24.png"
+            alt="etoile"
+            class="icone3"
+          />
+          <p>4.5</p>
+        </div>
+
+        <div class="energy">
+          <img
+            src="assets/swap_vert_28dp_FF8D28_FILL0_wght400_GRAD0_opsz24.png"
+            alt="énergie"
+            class="icone3"
+          />
+          <p>{{ this.plat.calories }} Kcal</p>
+        </div>
+
+        <div class="time">
+          <img
+            src="assets/schedule_28dp_FF8D28_FILL0_wght400_GRAD0_opsz24.png"
+            alt="temps"
+            class="icone3"
+          />
+          <p>{{ this.plat.temps }} min</p>
+        </div>
+      </div>
+    </div>
+    <div class="propos">
+      <h4>A propos du plat</h4>
+      <p>
+        Ingrédient basé sur alloco, viande fraiche, huile, gingine, épice l'ensemble des épices
+        arabe est notamment utilisé a consommer avec modération...
+      </p>
+
+      <p class="plus">Lire Plus</p>
+    </div>
+    <div class="total">
+      Total: <strong>{{ this.prixTotal }} F</strong>
+    </div>
+    <button (click)="ajouterAuPanier()">Ajouter au panier</button>
+
+    <p class="feedback" *ngIf="message">{{ message }}</p>
+  </div>
+</div>
+<app-bottom-nav></app-bottom-nav>

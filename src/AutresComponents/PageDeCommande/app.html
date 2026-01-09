@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+        <span>Livraison</span>
+        <span class="link" onclick="goToAdresse()">Ajoutez votre adresse de livraison ></span>
+    </div>
+
+    <!-- COMMANDE -->
+    <div class="card">
+        <div class="item">
+            <div class="left">
+                <div>
+                    <strong>Pizza</strong>
+                    <p>Quantité commandé : 01</p>
+                </div>
+            </div>
+            <span class="price">6500 fcfa</span>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <div>
+                    <strong>Riz</strong>
+                    <p>Quantité commandé : 02</p>
+                </div>
+            </div>
+            <span class="price">11000 fcfa</span>
+        </div>
+    </div>
+
+    <!-- TOTAUX -->
+    <div class="card">
+        <div class="row">
+            <span>Total (3)</span>
+            <span>17 500 FCFA</span>
+        </div>
+        <div class="row">
+            <span>Prix de la livraison</span>
+            <span>1 150 FCFA</span>
+        </div>
+        <div class="row bold">
+            <span>Total</span>
+            <span id="total">18 650 FCFA</span>
+        </div>
+    </div>
+
+    <!-- PAIEMENT -->
+    <div class="card">
+        <h4>Paiement</h4>
+        <label><input type="radio" name="payement" checked> Orange Money</label><br>
+        <label><input type="radio" name="payement"> Moov Money</label><br>
+        <label><input type="radio" name="payement"> Paiement à la livraison</label>
+    </div>
+
+    <!-- PROMO -->
+    <div class="card">
+        <h4>Code promo</h4>
+        <input type="text" id="promo" placeholder="Entrer le code">
+        <button class="small-btn" onclick="applyPromo()">Appliquer</button>
+        <p id="promoMsg"></p>
+    </div>
+
+    <!-- ADRESSE -->
+    <div class="card" id="adresse">
+        <h4>Adresse de livraison</h4>
+        <input type="text" placeholder="Nom complet">
+        <input type="text" id="adresseText" placeholder="Quartier / Adresse">
+        <input type="tel" placeholder="Téléphone">
+        <input type="text" placeholder="Instruction spécial">
+        <button class="location" onclick="getLocation()">📍 Utiliser ma position</button>
+    </div>
+
+    <!-- BOUTON FINAL -->
+    <button class="confirm" onclick="confirmCommande()">Confirmer la commande</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

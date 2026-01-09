@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-# PeterDinetech
+# RestaurantManagementApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
 
 ## Development server
 
@@ -58,7 +57,3 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-=======
-# restaurant-management-app
-Application de gestion de restaurant
->>>>>>> 3f8fda626a1222d22b700e8642ed7932203d9468

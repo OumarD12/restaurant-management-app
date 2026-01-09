@@ -1,0 +1,85 @@
+.favoris-container {
+  font-family: poppins;
+}
+.yosha {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffffff, #ff8d28);
+  padding-bottom: 90px;
+}
+.favoris-header {
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.favoris-header h3 {
+  transform: translateY(-10px);
+}
+
+.return-icon {
+  font-size: 40px;
+  size: 10px;
+  color: black;
+  background-color: white;
+}
+
+.bars-icon {
+  font-size: 20px;
+  transform: translateY(10px);
+}
+
+.favoris-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 15px;
+  position: relative;
+  min-height: 120px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.favoris-card img {
+  width: 150px;
+  height: 150px;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-right i {
+  color: #ff8d28;
+  border: 2px solid #ff8d28;
+  border-radius: 50%;
+  padding: 6px;
+  position: relative;
+  top: -30px;
+  box-shadow: 0px 10px 13px -7px #000000;
+}
+
+.card-right span {
+  font-weight: bold;
+  color: #ff8d28;
+  position: relative;
+  bottom: -30px;
+}
+
+.button {
+  background-color: #ff8d28;
+  width: 100px;
+  border-radius: 50px;
+  box-shadow: inset -1px 3px 8px 5px #ff8d28, 2px 5px 16px 0px #000000,
+    5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
