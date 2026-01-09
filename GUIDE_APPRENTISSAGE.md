@@ -69,7 +69,3 @@ localStorage.setItem('estConnecte', 'true');
    - **Identifiant** : `admin`
    - **Mot de passe** : `admin123`
 4. Vous devriez être redirigé vers la page d'accueil
-
-## 📝 Prochaines étapes
-
-On va continuer avec le composant **Inscription** qui fonctionne de manière similaire !
