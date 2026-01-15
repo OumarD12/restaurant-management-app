@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BottomNav } from '../../components/bottom-nav/bottom-nav';
+import { MenuDataService, Plat, Supplement } from '../../services/menu-data.service';
+import { FavoritesService } from '../../services/favorites.service';
 
 @Component({
   selector: 'app-home',
@@ -14,16 +16,25 @@ export class Home {
   categories = ['Européens', 'Africains', 'Asiatiques', 'Sucreries'];
 
   nom = 'Mariam';
-  plats = [
-    { id: 1, nom: 'Burger', Prix: 12000, image: 'assets/burger.jpeg' },
-    { id: 2, nom: 'Pizza', Prix: 5000, image: 'assets/o.jpeg' },
-    { id: 3, nom: 'Poulet', Prix: 8000, image: 'assets/b.jpeg' },
-    { id: 4, nom: 'chawarma', Prix: 15000, image: 'assets/f.jpeg' },
-  ];
+  plats: Plat[] = [];
+  supplements: Supplement[] = [];
 
-  supplements = [
-    { id: 5, nom: 'Frite', prix: 2500, image: 'assets/m.jpeg' },
-    { id: 6, nom: 'Jus', prix: 1500, image: 'assets/a.jpeg' },
-    { id: 7, nom: "Jus d'orange", prix: 3000, image: 'assets/d.jpeg' },
-  ];
+  constructor(
+    private menuDataService: MenuDataService,
+    private favoritesService: FavoritesService
+  ) {
+    this.plats = this.menuDataService.plats;
+    this.supplements = this.menuDataService.supplements;
+  }
+
+  // Vérifier si un plat est en favoris
+  isFavorite(itemId: number): boolean {
+    return this.favoritesService.isFavorite(itemId);
+  }
+
+  // Toggle favoris
+  toggleFavorite(item: Plat | Supplement, event: Event) {
+    event.stopPropagation();
+    this.favoritesService.toggleFavorite(item);
+  }
 }

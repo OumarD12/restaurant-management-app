@@ -7,58 +7,22 @@
   <div class="yosha">
     <div class="favoris-bg"></div>
     <div class="favoris-list">
-      <div class="favoris-card">
-        <img src="assets/a.jpeg" />
+      <div class="favoris-card" *ngFor="let item of favorites">
+        <img [src]="item.image" />
         <div class="card-info">
-          <span class="category">Européens</span>
-          <h4>Burger</h4>
-          <button class="button">voir détails</button>
+          <span class="category">{{ item.category || 'Menu' }}</span>
+          <h4>{{ item.nom }}</h4>
+          <button class="button" [routerLink]="['/details-menu', item.id]">voir détails</button>
         </div>
         <div class="card-right">
-          <i class="fa-solid fa-heart"></i>
-          <span>12000</span>
+          <i class="fa-solid fa-heart" (click)="removeFavorite(item)" style="cursor: pointer;"></i>
+          <span>{{ getPrice(item) }} F</span>
         </div>
       </div>
 
-      <div class="favoris-card">
-        <img src="assets/b.jpeg" />
-        <div class="card-info">
-          <span class="category">Européens</span>
-          <h4>Pizza</h4>
-          <button class="button">voir détails</button>
-        </div>
-        <div class="card-right">
-          <i class="fa-solid fa-heart"></i>
-          <span>5000</span>
-        </div>
+      <div *ngIf="favorites.length === 0" class="empty-favorites">
+        <p>Aucun favori pour le moment</p>
       </div>
-
-      <div class="favoris-card">
-        <img src="assets/c.jpeg" />
-        <div class="card-info">
-          <span class="category">Européens</span>
-          <h4>Poulet</h4>
-          <button class="button">voir détails</button>
-        </div>
-        <div class="card-right">
-          <i class="fa-solid fa-heart"></i>
-          <span>8000</span>
-        </div>
-      </div>
-
-      <div class="favoris-card">
-        <img src="assets/e.jpeg" />
-        <div class="card-info">
-          <span class="category">Suppléments</span>
-          <h4>Frite</h4>
-          <button class="button">voir détails</button>
-        </div>
-        <div class="card-right">
-          <i class="fa-solid fa-heart"></i>
-          <span>2500</span>
-        </div>
-      </div>
-
       
     </div>
   </div>

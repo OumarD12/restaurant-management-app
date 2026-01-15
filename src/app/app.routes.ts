@@ -17,7 +17,7 @@ export const routes: Routes = [
     { path: 'auth/connexion', component: Connexion },
     { path: 'auth/inscription', component: Inscription },
     { path: 'auth/mot-de-passe-oublie', component: MotDePasseOublie },
-    { path: 'details-menu', component: DetailsMenu },
+    { path: 'details-menu/:id', component: DetailsMenu },
     { path: 'commande', component: Commande },
     { path: '**', redirectTo: '' }
 ];

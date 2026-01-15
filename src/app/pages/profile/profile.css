@@ -138,6 +138,26 @@
     margin-top:12px
 }
 
+.logout-actions{
+    text-align:center;
+    margin-top:20px;
+    padding-top:20px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.btn.logout{
+    background:#dc3545;
+    color:#fff;
+    padding:12px 24px;
+    font-weight:600;
+    width:100%;
+    max-width:300px;
+}
+
+.btn.logout:hover{
+    background:#c82333;
+}
+
 
 .meta{
     margin-top: 15px;

@@ -1,0 +1,32 @@
+/* Scrollbar avec style personnalisé */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff8d28 #f5f5dc;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #f5f5dc; /* beige */
+  border-radius: 5px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #ff8d28; /* couleur orange de l'app */
+  border-radius: 5px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #e67e22; /* orange légèrement plus foncé au survol */
+}
+
+/* Responsive pour PC */
+@media (min-width: 768px) {
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

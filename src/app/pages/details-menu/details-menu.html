@@ -7,19 +7,15 @@
       routerLink="/"
     />
     <p>Menu détails</p>
-    <img
-      src="assets/favorite_28dp_00000_FILL0_wght400_GRAD0_opsz24.png"
-      alt="favorite"
-      class="icone"
-    />
+    <div></div>
   </div>
   <div class="menu">
-    <img src="assets/IMG-20251225-WA0068.jpg" alt="image d'illustration" class="img" />
+    <img [src]="plat?.image || 'assets/IMG-20251225-WA0068.jpg'" alt="image d'illustration" class="img" />
     <div class="info">
       <div class="nom-prix-ajout">
         <div class="nom-prix">
-          <p class="nom">{{ this.plat.nom }}</p>
-          <p class="prix">{{ this.plat.prixUnitaire }} F</p>
+          <p class="nom">{{ plat?.nom }}</p>
+          <p class="prix">{{ prixUnitaire }} F</p>
         </div>
 
         <div class="ajout">
@@ -54,7 +50,7 @@
             alt="énergie"
             class="icone3"
           />
-          <p>{{ this.plat.calories }} Kcal</p>
+          <p>{{ calories }} Kcal</p>
         </div>
 
         <div class="time">
@@ -63,7 +59,7 @@
             alt="temps"
             class="icone3"
           />
-          <p>{{ this.plat.temps }} min</p>
+          <p>{{ temps }} min</p>
         </div>
       </div>
     </div>
@@ -77,7 +73,9 @@
       <p class="plus">Lire Plus</p>
     </div>
     <div class="total">
-      Total: <strong>{{ this.prixTotal }} F</strong>
+      <p>Prix unitaire: <strong>{{ prixUnitaire }} F</strong></p>
+      <p>Quantité: <strong>{{ quantite }}</strong></p>
+      <p>Total: <strong class="total-price">{{ prixTotal }} F</strong></p>
     </div>
     <button (click)="ajouterAuPanier()">Ajouter au panier</button>
 

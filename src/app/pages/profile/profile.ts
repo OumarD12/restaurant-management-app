@@ -1,6 +1,6 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, PLATFORM_ID, Inject } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { BottomNav } from '../../components/bottom-nav/bottom-nav';
 
 @Component({
@@ -11,6 +11,10 @@ import { BottomNav } from '../../components/bottom-nav/bottom-nav';
   styleUrls: ['./profile.css'],
 })
 export class Profile implements OnInit, AfterViewInit {
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
   isHistoryCollapsed = false;
 
   ngOnInit() {
@@ -18,19 +22,21 @@ export class Profile implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // Animate chart stroke-dashoffset
-    setTimeout(() => {
-      const line = document.querySelector('.chart .line') as SVGPathElement;
-      if (line) {
-        const len = line.getTotalLength();
-        line.style.strokeDasharray = len.toString();
-        line.style.strokeDashoffset = len.toString();
-        setTimeout(() => {
-          line.style.transition = 'stroke-dashoffset 1.6s ease-out';
-          line.style.strokeDashoffset = '0';
-        }, 200);
-      }
-    }, 100);
+    // Animate chart stroke-dashoffset (seulement dans le navigateur)
+    if (isPlatformBrowser(this.platformId)) {
+      setTimeout(() => {
+        const line = document.querySelector('.chart .line') as SVGPathElement;
+        if (line) {
+          const len = line.getTotalLength();
+          line.style.strokeDasharray = len.toString();
+          line.style.strokeDashoffset = len.toString();
+          setTimeout(() => {
+            line.style.transition = 'stroke-dashoffset 1.6s ease-out';
+            line.style.strokeDashoffset = '0';
+          }, 200);
+        }
+      }, 100);
+    }
   }
 
   toggleHistory() {
@@ -43,5 +49,9 @@ export class Profile implements OnInit, AfterViewInit {
       item.classList.add('removed');
       setTimeout(() => item.remove(), 250);
     }
+  }
+
+  deconnexion() {
+    this.router.navigate(['/auth/connexion']);
   }
 }

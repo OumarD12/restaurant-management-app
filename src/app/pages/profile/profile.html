@@ -58,6 +58,10 @@
         <div class="history-actions">
             <button (click)="toggleHistory()" class="btn orange">Historique de commande ▾</button>
         </div>
+
+        <div class="logout-actions">
+            <button (click)="deconnexion()" class="btn logout">Déconnexion</button>
+        </div>
     </section>
 
     <section id="orders" class="orders-card" [class.collapsed]="isHistoryCollapsed">

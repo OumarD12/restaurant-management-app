@@ -27,13 +27,19 @@
   </div>
 
   <div class="card-plate">
-    <div class="card-element" *ngFor="let plat of plats">
+    <div class="card-element" *ngFor="let plat of plats" [routerLink]="['/details-menu', plat.id]" style="cursor: pointer;">
       <img [src]="plat.image" />
       <h4>{{ plat.nom }}</h4>
       <p>{{ plat.Prix }} F</p>
 
       <i class="fa-solid fa-plus card-plus"></i>
-      <i class="fa-regular fa-heart card-heart active"></i>
+      <i 
+        class="fa-heart card-heart" 
+        [class.fa-solid]="isFavorite(plat.id)"
+        [class.fa-regular]="!isFavorite(plat.id)"
+        [class.active]="isFavorite(plat.id)"
+        (click)="toggleFavorite(plat, $event)">
+      </i>
     </div>
   </div>
 
@@ -43,12 +49,18 @@
   </div>
 
   <div class="card-plate">
-    <div class="card-element" *ngFor="let sup of supplements">
+    <div class="card-element" *ngFor="let sup of supplements" [routerLink]="['/details-menu', sup.id]" style="cursor: pointer;">
       <img [src]="sup.image" />
       <h4>{{ sup.nom }}</h4>
       <p>{{ sup.prix }} F</p>
       <i class="fa-solid fa-plus card-plus"></i>
-      <i class="fa-regular fa-heart card-heart active"></i>
+      <i 
+        class="fa-heart card-heart" 
+        [class.fa-solid]="isFavorite(sup.id)"
+        [class.fa-regular]="!isFavorite(sup.id)"
+        [class.active]="isFavorite(sup.id)"
+        (click)="toggleFavorite(sup, $event)">
+      </i>
     </div>
   </div>
 

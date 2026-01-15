@@ -20,6 +20,10 @@
     font-size:xx-large;
 }
 
+.high_bar > div {
+    width: 10%;
+}
+
 .icone{
     width: 10%;
     height: 10%;
@@ -173,6 +177,15 @@ button{
     padding-left: 4%;
     font-size: larger;
     margin: 12px 0;
+}
+
+.total p{
+    margin: 8px 0;
+}
+
+.total-price{
+    color: #ff8d28;
+    font-size: x-large;
 }
 
 .feedback{
