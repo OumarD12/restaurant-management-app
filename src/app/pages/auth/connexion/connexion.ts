@@ -36,13 +36,13 @@ export class Connexion {
 
     this.isLoading = true;
 
-   //ça la c'est simulation d'authentification pour l'instant, ce qu'on va donner au back end
+    // Petite simulation d'appel API
     setTimeout(() => {
-      if (this.identifiant === 'admin' && this.motDePasse === 'admin123') {
+      if (this.identifiant === 'oumar' && this.motDePasse === '123456') {
         // Connexion réussie !
         console.log('Connexion réussie !');
 
-        // Sauvegarder dans le localStorage (temporairement, pour simuler une session) VU EN JAVASCRIPT YOSHAA
+        //  VU EN JAVASCRIPT YOSHAA
         localStorage.setItem('estConnecte', 'true');
         localStorage.setItem('utilisateur', this.identifiant);
 
@@ -52,6 +52,7 @@ export class Connexion {
         // Connexion échouée
         this.messageErreur = 'Identifiant ou mot de passe incorrect';
         this.isLoading = false;
+        console.log('Échec de la connexion');
       }
     }, 1000); // on va faire une simulation d'appel API pour l'instant
   }

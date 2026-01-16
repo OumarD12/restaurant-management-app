@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, PLATFORM_ID, Inject } from '@angular/
 import { RouterModule, Router } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { BottomNav } from '../../components/bottom-nav/bottom-nav';
+import { email } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-profile',
@@ -11,10 +12,11 @@ import { BottomNav } from '../../components/bottom-nav/bottom-nav';
   styleUrls: ['./profile.css'],
 })
 export class Profile implements OnInit, AfterViewInit {
-  constructor(
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  email: string = 'doumbiaoumar@gmail.com';
+  nomEtPrenom = 'Oumar Doumbia';
+  motDePasse = '********';
+  telephone = '+223 94472223';
+  constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
   isHistoryCollapsed = false;
 
   ngOnInit() {

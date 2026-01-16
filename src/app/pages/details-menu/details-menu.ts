@@ -86,7 +86,7 @@ export class DetailsMenu implements OnInit {
     }
   }
 
-  //aout panier fake
+  //ajout panier fake
   ajouterAuPanier() {
     if (this.plat) {
       this.message = `Ajouté au panier : ${this.quantite} x ${this.plat.nom} = ${this.prixTotal} F`;

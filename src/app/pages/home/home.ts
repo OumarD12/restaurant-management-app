@@ -15,7 +15,7 @@ import { FavoritesService } from '../../services/favorites.service';
 export class Home {
   categories = ['Européens', 'Africains', 'Asiatiques', 'Sucreries'];
 
-  nom = 'Mariam';
+  nom = 'Oumar';
   plats: Plat[] = [];
   supplements: Supplement[] = [];
 
